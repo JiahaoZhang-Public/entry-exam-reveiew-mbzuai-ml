@@ -1,0 +1,112 @@
+% =====================================================================
+% Matrix Fundamentals — Linear Algebra Notes (Module 3)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+% ---------------------------------------------------------------------
+% Packages
+% ---------------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{microtype}
+\geometry{margin=1in}
+
+\setlist[itemize]{nosep,leftmargin=*}
+\setlist[enumerate]{nosep,leftmargin=*}
+
+% ---------------------------------------------------------------------
+% Document
+% ---------------------------------------------------------------------
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Matrix Fundamentals --- Summary Notes}\\[0.5em]
+  \rule{\linewidth}{0.4pt}
+\end{center}
+
+\section*{1. Matrices as Linear Transformations}
+\begin{itemize}
+  \item A matrix \( A \in \mathbb{R}^{m \times n} \) transforms a vector \( \mathbf{x} \in \mathbb{R}^n \) into \( \mathbf{y} = A\mathbf{x} \in \mathbb{R}^m \).
+  \item Matrices can scale, rotate, reflect, shear, or flatten space.
+\end{itemize}
+
+\section*{2. Types of Matrix Transformations}
+\begin{itemize}
+  \item \textbf{Scaling} — multiplies vector magnitude.
+  \item \textbf{Rotation / Reflection} — changes direction while preserving magnitude.
+  \item \textbf{Projection} — reduces dimension (loses information).
+  \item \textbf{Shearing} — slants shape without volume change.
+\end{itemize}
+
+\section*{3. Composition of Transformations}
+\begin{itemize}
+  \item Applying \( A \) then \( B \) is equivalent to one transformation: \( C = BA \).
+  \item Matrix multiplication reflects the chaining of transformations.
+\end{itemize}
+
+\section*{4. Solving Linear Systems}
+\begin{itemize}
+  \item Given \( A\mathbf{x} = \mathbf{b} \), solve using:
+  \begin{itemize}
+    \item \textbf{Gaussian Elimination} — reduce to upper triangular form.
+    \item \textbf{Back-substitution} — solve variables from bottom up.
+  \end{itemize}
+  \item Solutions:
+  \begin{itemize}
+    \item Unique ⟺ full rank.
+    \item No solution ⟺ inconsistent equations.
+    \item Infinitely many solutions ⟺ underdetermined.
+  \end{itemize}
+\end{itemize}
+
+\section*{5. Inverse of a Matrix}
+\begin{itemize}
+  \item \( A^{-1} \) exists if \( A \) is square and \( \det(A) \ne 0 \).
+  \item Properties:
+  \[
+  A^{-1} A = I, \qquad A A^{-1} = I
+  \]
+  \item Computation via augmented matrix:
+  \[
+  [A\ |\ I] \longrightarrow [I\ |\ A^{-1}]
+  \]
+\end{itemize}
+
+\section*{6. Determinant}
+\begin{itemize}
+  \item Scalar representing signed volume scaling.
+  \item If \( \det(A) = 0 \) ⇒ matrix is singular (not invertible).
+  \item Properties:
+  \[
+  \det(AB) = \det(A)\det(B),\quad \det(A^\top) = \det(A)
+  \]
+  \item Geometric interpretation:
+  \begin{itemize}
+    \item \( \det = 1 \): area/volume preserved.
+    \item \( \det = -1 \): reflection involved.
+    \item \( \det = 0 \): space collapsed (flattened).
+  \end{itemize}
+\end{itemize}
+
+\section*{7. Singular Matrices}
+\begin{itemize}
+  \item Matrix \( A \) is \textbf{singular} if:
+  \begin{itemize}
+    \item \( \det(A) = 0 \)
+    \item Rows or columns are linearly dependent
+    \item Inverse does not exist
+  \end{itemize}
+  \item Algorithms depending on \( A^{-1} \) will fail for singular matrices.
+\end{itemize}
+
+\vfill
+\begin{center}
+  \rule{0.6\linewidth}{0.4pt}\\
+  \small Last compiled: \today
+\end{center}
+
+\end{document}

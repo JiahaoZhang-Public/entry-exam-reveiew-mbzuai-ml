@@ -1,0 +1,446 @@
+% =====================================================================
+% Machine Learning — Quick Note Sheet (Classical Focus, Math-Enhanced)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+% ---------------------------------------------------------------------
+% Packages
+% ---------------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{array}
+\geometry{margin=1in}
+\setlist[itemize]{nosep,leftmargin=*}
+\setlist[enumerate]{nosep,leftmargin=*}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\argmin}{\mathop{\mathrm{arg\,min}}}
+\newcommand{\argmax}{\mathop{\mathrm{arg\,max}}}
+
+% ---------------------------------------------------------------------
+% Document
+% ---------------------------------------------------------------------
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Machine Learning — Quick Notes}\\[0.5em]
+  \rule{\linewidth}{0.4pt}
+\end{center}
+
+\section*{1. Foundations}
+\begin{itemize}
+  \item \textbf{Setting}: i.i.d. data $\mathcal D=\{(\mathbf x_i,y_i)\}_{i=1}^{n}$ drawn from unknown distribution $\mathcal P(\mathbf x,y)$.
+  \item \textbf{Hypothesis space} $\mathcal H=\{f: \mathcal X\to\mathcal Y\}$; choose $\hat f=\argmin_{f\in\mathcal H}\widehat R_n(f)$.
+  \item \textbf{Risk}: $R(f)=\E_{\mathcal P}[\ell(f(\mathbf x),y)]$; \textbf{Empirical risk}: $\widehat R_n(f)=\frac1n\sum_{i=1}^{n}\ell(f(\mathbf x_i),y_i)$.
+  \item \textbf{Bayes optimal} $f^{\star}=\argmin_{f}R(f)$ achieves Bayes risk $R^{\star}$.
+  \item \textbf{Bias–Variance Decomposition} (squared loss): $\E[(y-\hat y)^2]=\underbrace{(\E[\hat y]-f^{\star}(\mathbf x))^2}_{\text{Bias}^2}+\underbrace{\Var(\hat y)}_{\text{Variance}}+\sigma^2$ (irreducible noise).
+  \item \textbf{VC dimension $d_{VC}$}: capacity measure; generalization bound $R(\hat f)\le\widehat R_n(\hat f)+O\!\left(\sqrt{\frac{d_{VC}\log(n)}{n}}\right)$.
+  \item \textbf{Bias–Variance Trade-off}: Increasing model complexity typically decreases bias but increases variance. Conversely, reducing variance (e.g., through regularization) may increase bias. Finding the optimal trade-off minimizes total error.
+\end{itemize}
+
+\section*{2. Loss Functions}
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|>{\raggedright}p{3.5cm}|>{\raggedright\arraybackslash}p{7cm}|>{\raggedright\arraybackslash}p{4cm}|}
+\hline
+\textbf{Loss Function} & \textbf{Formula} & \textbf{Gradient (w.r.t. prediction $\hat y$)} \\
+\hline
+Mean Squared Error (MSE) & $L(y, \hat y) = (y - \hat y)^2$ & $\nabla_{\hat y} = -2(y - \hat y)$ \\
+\hline
+Mean Absolute Error (MAE) & $L(y, \hat y) = |y - \hat y|$ & $\nabla_{\hat y} = -\operatorname{sgn}(y - \hat y)$ \\
+\hline
+Huber Loss ($\delta$) & $\begin{cases}
+\frac{1}{2}(y - \hat y)^2, & \text{if } |y - \hat y| \le \delta \\
+\delta(|y - \hat y| - \frac{1}{2}\delta), & \text{otherwise}
+\end{cases}$ & $\nabla_{\hat y} = \begin{cases} 
+-(y - \hat y), & |y - \hat y| \le \delta \\
+-\delta\,\operatorname{sgn}(y - \hat y), & \text{otherwise}
+\end{cases}$ \\
+\hline
+Binary Cross-Entropy & $L(y, \hat y) = -y\log \hat y - (1 - y)\log(1 - \hat y)$ & $\nabla_{\hat y} = -\frac{y}{\hat y} + \frac{1 - y}{1 - \hat y}$ \\
+\hline
+Multiclass Softmax Loss & $L(y, \hat{\mathbf{p}}) = -\sum_k y_k \log \hat p_k$ & $\nabla_{z_j} = \hat p_j - y_j$ (softmax + CE) \\
+\hline
+Hinge Loss (SVM) & $L(y, z) = \max(0, 1 - y z)$ & $\nabla_{z} = \begin{cases} -y, & yz < 1 \\ 0, & \text{else} \end{cases}$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{1em}
+Note: In all cases, $y$ is the ground truth, $\hat y$ is the model prediction, and $z$ denotes the raw score (e.g., $\mathbf{w}^\top \mathbf{x}$ before activation).
+
+
+\section*{3. Regression Algorithms}
+\begin{itemize}
+  \item \textbf{Linear Regression (Ordinary Least Squares)}:
+  \begin{itemize}
+    \item Model: $\hat{y} = \mathbf{x}^\top \boldsymbol\beta + \varepsilon$, where $\varepsilon \sim \mathcal{N}(0, \sigma^2)$.
+    \item Objective: $\hat{\boldsymbol\beta} = \argmin_{\beta}\|\mathbf{y} - X\beta\|^2$.
+    \item Closed-form solution: $\hat{\beta} = (X^\top X)^{-1}X^\top \mathbf{y}$.
+    \item Assumptions:
+      \begin{itemize}
+        \item Linearity: $\mathbb{E}[y|\mathbf{x}] = \mathbf{x}^\top \boldsymbol\beta$.
+        \item Homoscedasticity: constant variance $\Var(\varepsilon_i) = \sigma^2$.
+        \item Independence: $\varepsilon_i$ are i.i.d.
+        \item No multicollinearity: $X^\top X$ is full rank (invertible).
+      \end{itemize}
+    \item Gauss–Markov Theorem: $\hat{\beta}$ is the Best Linear Unbiased Estimator (BLUE) if $\Var(\boldsymbol\varepsilon) = \sigma^2 I$.
+    \item Prediction variance at a new point $\mathbf{x}_\ast$:
+    \[ \Var(\hat{y}_\ast) = \sigma^2 \mathbf{x}_\ast^\top (X^\top X)^{-1} \mathbf{x}_\ast \]
+  \end{itemize}
+
+  \item \textbf{Ridge Regression} (Tikhonov regularization):
+    \begin{itemize}
+      \item Adds $\ell_2$ penalty: $\lambda \|\beta\|_2^2$.
+      \item Objective: $\argmin_{\beta}\|\mathbf{y} - X\beta\|^2 + \lambda \|\beta\|^2$.
+      \item Solution: $\hat{\beta}_{\text{ridge}} = (X^\top X + \lambda I)^{-1}X^\top \mathbf{y}$.
+      \item Shrinks coefficients, reduces variance, useful when features are correlated.
+    \end{itemize}
+
+  \item \textbf{Lasso Regression} (Least Absolute Shrinkage and Selection Operator):
+    \begin{itemize}
+      \item Adds $\ell_1$ penalty: $\lambda \|\beta\|_1$.
+      \item Objective: $\argmin_{\beta}\|\mathbf{y} - X\beta\|^2 + \lambda \|\beta\|_1$.
+      \item Promotes sparsity: sets some coefficients exactly to zero $\Rightarrow$ feature selection.
+      \item Optimization via coordinate descent, subgradient methods.
+    \end{itemize}
+
+  \item \textbf{Kernel Ridge Regression}:
+    \begin{itemize}
+      \item Applies ridge regression in feature space via kernel trick.
+      \item Kernel matrix $K$ with $K_{ij} = k(\mathbf{x}_i, \mathbf{x}_j)$.
+      \item Solution: $\boldsymbol{\alpha} = (K + \lambda I)^{-1}\mathbf{y}$.
+      \item Prediction: $\hat{y}_\ast = \sum_i \alpha_i k(\mathbf{x}_i, \mathbf{x}_\ast)$.
+    \end{itemize}
+
+  \item \textbf{Polynomial Regression}:
+    \begin{itemize}
+      \item Linear regression on polynomial basis: $[x, x^2, \dots, x^d]$.
+      \item Useful for modeling non-linear trends; risk of overfitting at high degree.
+    \end{itemize}
+
+  \item \textbf{Bayesian Linear Regression}:
+    \begin{itemize}
+      \item Prior on weights: $\beta \sim \mathcal{N}(0, \tau^2 I)$.
+      \item Posterior: $p(\beta|X,\mathbf{y}) \propto p(\mathbf{y}|X,\beta) p(\beta)$.
+      \item Predictive distribution: mean + variance reflecting uncertainty.
+    \end{itemize}
+
+\end{itemize}
+
+\section*{4. Classification Algorithms}
+\begin{itemize}
+  \item \textbf{Logistic Regression (Binary)}:
+  \begin{itemize}
+    \item Model: $P(y = 1 | \mathbf{x}) = \sigma(\mathbf{x}^\top \boldsymbol\beta)$, with $\sigma(z) = 1 / (1 + e^{-z})$.
+    \item Loss: negative log-likelihood (cross-entropy):
+    \[ \ell(\beta) = -\sum_{i} \bigl( y_i \log p_i + (1 - y_i) \log(1 - p_i) \bigr), \quad p_i = \sigma(\mathbf{x}_i^\top \beta) \]
+    \item Gradient: $\nabla \ell = X^\top (\mathbf{p} - \mathbf{y})$.
+    \item Decision rule: $\hat y = \mathbb{I}[\hat p \ge 0.5]$.
+  \end{itemize}
+
+  \item \textbf{Naïve Bayes Classifier}:
+  \begin{itemize}
+    \item Assumes conditional independence: $P(\mathbf{x}|y) = \prod_j P(x_j | y)$.
+    \item Predictive rule: $\hat y = \argmax_y P(y) \prod_j P(x_j | y)$.
+    \item \textbf{Gaussian Naïve Bayes}: $x_j | y = c \sim \mathcal{N}(\mu_{jc}, \sigma_{jc}^2)$.
+    \item \textbf{Multinomial Naïve Bayes}: for counts/frequency data, often used in text classification.
+    \item \textbf{Bernoulli Naïve Bayes}: binary features, e.g., presence/absence in text.
+  \end{itemize}
+
+  \item \textbf{$k$-Nearest Neighbors ($k$-NN)}:
+  \begin{itemize}
+    \item Non-parametric, instance-based learning.
+    \item Given test point $\mathbf{x}_\ast$, compute distance to all training points.
+    \item Select $k$ nearest neighbors, use majority vote: $\hat y = \operatorname{mode}\{ y_{(1)}, \dots, y_{(k)} \}$.
+    \item Common distances: Euclidean, Manhattan, cosine.
+    \item Sensitive to feature scale (normalize inputs).
+    \item Time complexity per query: $O(nd)$ (slow for large $n$).
+  \end{itemize}
+
+  \item \textbf{Multiclass Extensions}:
+  \begin{itemize}
+    \item Logistic regression: use softmax: $P(y = k | \mathbf{x}) = \frac{e^{\mathbf{x}^\top \beta_k}}{\sum_{j} e^{\mathbf{x}^\top \beta_j}}$.
+    \item Naïve Bayes: still applies with per-class conditional probabilities.
+    \item $k$-NN: mode over neighbor classes.
+  \end{itemize}
+\end{itemize}
+
+\section*{5. Decision Trees \& Ensemble Methods}
+\begin{itemize}
+  \item \textbf{Decision Trees (CART)}:
+  \begin{itemize}
+    \item Recursive binary splits based on maximizing impurity reduction.
+    \item Common impurity measures:
+      \begin{itemize}
+        \item Gini index: $G(S) = 1 - \sum_k p_k^2$
+        \item Entropy: $H(S) = -\sum_k p_k \log p_k$
+      \end{itemize}
+    \item Split criterion: maximize information gain:
+      \[ \Delta I = I(S) - \sum_v \frac{|S_v|}{|S|} I(S_v) \]
+    \item Tends to overfit; regularize with max depth, min samples per leaf, pruning.
+  \end{itemize}
+
+  \item \textbf{Bagging (Bootstrap Aggregating)}:
+  \begin{itemize}
+    \item Sample $M$ datasets with replacement.
+    \item Train model (e.g., decision tree) on each.
+    \item Average predictions (regression) or majority vote (classification).
+    \item Reduces variance: $\Var(\bar f) = \Var(f)/M$ if base learners are independent.
+    \item Random Forest: decorrelated trees by randomly selecting feature subsets at each split.
+  \end{itemize}
+
+  \item \textbf{AdaBoost (Adaptive Boosting)}:
+  \begin{itemize}
+    \item Iteratively trains weak learners on weighted data.
+    \item Emphasizes misclassified points in subsequent rounds.
+    \item Final model: $F_M(x) = \sum_{m=1}^M \alpha_m h_m(x)$,
+    \[ \alpha_m = \frac{1}{2} \log \left( \frac{1 - \varepsilon_m}{\varepsilon_m} \right) \]
+    where $\varepsilon_m$ is the weighted error of weak learner $h_m$.
+    \item Typically uses decision stumps (depth-1 trees).
+  \end{itemize}
+
+  \item \textbf{Gradient Boosting}:
+  \begin{itemize}
+    \item Learns in a stage-wise manner to fit negative gradients (residuals).
+    \item At step $m$, fit $h_m$ to pseudo-residuals: $r_i = -\partial \ell(y_i, F_{m-1}(x_i)) / \partial F$.
+    \item Update: $F_m(x) = F_{m-1}(x) + \eta h_m(x)$.
+    \item Common variants: XGBoost (regularization), LightGBM (leaf-wise growth), CatBoost (categorical support).
+  \end{itemize}
+
+\end{itemize}
+
+\section*{6. Support Vector Machines (SVM)}
+\begin{itemize}
+  \item \textbf{Goal}: Find the hyperplane that maximizes the margin between two classes.
+
+  \item \textbf{Primal (Soft-Margin SVM)}:
+  \[ \min_{\mathbf{w}, b, \xi} \ \frac{1}{2} \|\mathbf{w}\|^2 + C \sum_i \xi_i \quad \text{s.t. } y_i(\mathbf{w}^\top \mathbf{x}_i + b) \ge 1 - \xi_i, \ \xi_i \ge 0 \]
+  - Margin penalty controlled by $C$: large $C$ emphasizes low training error.
+
+  \item \textbf{Dual Formulation}:
+  \[ \max_{\alpha} \sum_i \alpha_i - \frac{1}{2} \sum_{i,j} \alpha_i \alpha_j y_i y_j K(\mathbf{x}_i, \mathbf{x}_j) \quad \text{s.t. } 0 \le \alpha_i \le C, \ \sum_i \alpha_i y_i = 0 \]
+  - Enables use of kernels via $K(\mathbf{x}_i, \mathbf{x}_j) = \langle \phi(\mathbf{x}_i), \phi(\mathbf{x}_j) \rangle$
+
+  \item \textbf{Kernel Trick}:
+  \begin{itemize}
+    \item RBF (Gaussian): $K(\mathbf{x}, \mathbf{z}) = \exp\left(-\frac{\|\mathbf{x} - \mathbf{z}\|^2}{2\sigma^2}\right)$
+    \item Polynomial: $K(\mathbf{x}, \mathbf{z}) = (\mathbf{x}^\top \mathbf{z} + c)^d$
+    \item Linear: $K(\mathbf{x}, \mathbf{z}) = \mathbf{x}^\top \mathbf{z}$
+  \end{itemize}
+
+  \item \textbf{Prediction Function}:
+  \[ f(\mathbf{x}) = \operatorname{sgn} \left( \sum_i \alpha_i y_i K(\mathbf{x}_i, \mathbf{x}) + b \right) \]
+  - Support vectors: data points with $\alpha_i > 0$
+  - Only support vectors contribute to the decision boundary
+
+  \item \textbf{Hard-Margin SVM}:
+  \begin{itemize}
+    \item Special case of soft-margin with $C \to \infty$.
+    \item Requires linearly separable data.
+  \end{itemize}
+
+  \item \textbf{Support Vectors}: Training examples that lie on or within the margin boundaries. Only these points influence the decision boundary. They correspond to non-zero Lagrange multipliers ($\alpha_i > 0$).
+
+\end{itemize}
+
+
+\section*{7. Clustering (Unsupervised Learning)}
+\begin{itemize}
+  \item \textbf{$k$-Means Clustering}:
+  \begin{itemize}
+    \item Objective: minimize within-cluster sum of squares:
+    \[ J = \sum_{k=1}^{K} \sum_{\mathbf{x}_i \in C_k} \|\mathbf{x}_i - \boldsymbol{\mu}_k\|^2 \]
+    \item Lloyd's algorithm:
+      \begin{enumerate}
+        \item Initialize $K$ cluster centroids randomly.
+        \item Assign each point to the nearest centroid.
+        \item Update centroids as the mean of assigned points.
+        \item Repeat until convergence.
+      \end{enumerate}
+    \item May converge to local minima; sensitive to initialization.
+    \item Use $k$-means++ for smarter initialization.
+    \item If two centroids converge, one cluster may become empty.
+  \end{itemize}
+
+  \item \textbf{Evaluation Metric — Silhouette Score}:
+  \[ s_i = \frac{b_i - a_i}{\max(a_i, b_i)} \]
+  where:
+  \begin{itemize}
+    \item $a_i$: average distance to other points in the same cluster.
+    \item $b_i$: lowest average distance to points in another cluster.
+  \end{itemize}
+  Ranges from $-1$ to $1$; higher is better.
+
+  \item \textbf{DBSCAN (Density-Based Spatial Clustering)}:
+  \begin{itemize}
+    \item Parameters:
+      \begin{itemize}
+        \item $\varepsilon$: neighborhood radius.
+        \item \texttt{minPts}: minimum number of neighbors to be a core point.
+      \end{itemize}
+    \item Core point: $|\mathcal{N}_\varepsilon(x)| \ge \text{minPts}$.
+    \item Density-connected: reachable from a core point by chaining neighbors.
+    \item Can discover clusters of arbitrary shape.
+    \item Robust to noise (labels noise points as outliers).
+    \item No need to pre-specify number of clusters $K$.
+  \end{itemize}
+
+  \item \textbf{Other Methods (Mention Only)}:
+  \begin{itemize}
+    \item Hierarchical Clustering (agglomerative/divisive)
+    \item Gaussian Mixture Models (GMM): soft clustering via EM algorithm
+  \end{itemize}
+\end{itemize}
+
+\section*{9. Model Evaluation}
+\begin{itemize}
+  \item \textbf{Confusion Matrix (Binary Classification)}:
+  \begin{center}
+  \begin{tabular}{|c|c|c|}
+    \hline
+    & Predicted Positive & Predicted Negative \\
+    \hline
+    Actual Positive & TP (True Positive) & FN (False Negative) \\
+    \hline
+    Actual Negative & FP (False Positive) & TN (True Negative) \\
+    \hline
+  \end{tabular}
+  \end{center}
+
+  \item \textbf{Derived Metrics}:
+  \[ \text{Precision} = \frac{\text{TP}}{\text{TP} + \text{FP}}, \quad
+     \text{Recall (TPR)} = \frac{\text{TP}}{\text{TP} + \text{FN}}, \quad
+     F_1 = 2 \cdot \frac{\text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}} \]
+  - Use F1 score when classes are imbalanced.
+
+  \item \textbf{ROC Curve and AUC}:
+  \begin{itemize}
+    \item ROC: plots TPR vs. FPR (False Positive Rate = FP / (FP + TN)) as decision threshold varies.
+    \item AUC (Area Under Curve): probability that a random positive is ranked above a random negative.
+    \item Perfect classifier: AUC = 1; random guessing: AUC = 0.5.
+  \end{itemize}
+
+  \item \textbf{$k$-Fold Cross-Validation}:
+  \begin{itemize}
+    \item Split data into $k$ subsets (folds).
+    \item For each $j = 1,\dots,k$, use fold $j$ as validation and others for training.
+    \item Average the validation losses: $\hat{R}_{CV} = \frac{1}{k} \sum_{j=1}^k \widehat{R}^{(j)}$.
+    \item Helps estimate generalization performance.
+  \end{itemize}
+
+  \item \textbf{Regression Metrics}:
+  \begin{itemize}
+    \item RMSE (Root Mean Squared Error):
+    \[ \text{RMSE} = \sqrt{\frac{1}{n} \sum_{i=1}^n (y_i - \hat{y}_i)^2} \]
+    \item $R^2$ (Coefficient of Determination):
+    \[ R^2 = 1 - \frac{\sum (y_i - \hat{y}_i)^2}{\sum (y_i - \bar{y})^2} \]
+    \item MAE (Mean Absolute Error):
+    \[ \text{MAE} = \frac{1}{n} \sum_{i=1}^n |y_i - \hat{y}_i| \]
+  \end{itemize}
+\end{itemize}
+
+\section*{10. Neural Networks (Brief)}
+\begin{itemize}
+  \item \textbf{Perceptron (Binary Classification)}:
+  \begin{itemize}
+    \item Linear classifier: $f(\mathbf{x}) = \operatorname{sign}(\mathbf{w}^\top \mathbf{x} + b)$.
+    \item Update rule (if misclassified): $\mathbf{w} \leftarrow \mathbf{w} + \eta y_i \mathbf{x}_i$.
+  \end{itemize}
+
+  \item \textbf{Multi-Layer Perceptron (MLP)}:
+  \begin{itemize}
+    \item Composed of layers of neurons with nonlinear activation functions.
+    \item Each layer: $\mathbf{h}^{(l)} = \sigma(W^{(l)} \mathbf{h}^{(l-1)} + \mathbf{b}^{(l)})$.
+    \item Activation functions:
+      \begin{itemize}
+        \item ReLU: $\max(0, z)$ — avoids vanishing gradients.
+        \item Sigmoid: $\sigma(z) = \frac{1}{1 + e^{-z}}$ — saturates at extremes.
+        \item Tanh: $\tanh(z)$ — zero-centered but still saturating.
+      \end{itemize}
+    \item Output layer: softmax (classification), linear (regression).
+  \end{itemize}
+
+  \item \textbf{Backpropagation}:
+  \begin{itemize}
+    \item Uses chain rule to compute gradients of loss w.r.t. parameters.
+    \item For each weight $\theta$: update via gradient descent:
+    \[ \theta \leftarrow \theta - \eta \nabla_\theta L \]
+    \item Requires forward pass (compute outputs) and backward pass (gradients).
+  \end{itemize}
+
+  \item \textbf{Universal Approximation Theorem}:
+  \begin{itemize}
+    \item An MLP with a single hidden layer and sufficient neurons can approximate any continuous function on a compact domain.
+    \item Requires non-linear activation (e.g., sigmoid, tanh).
+  \end{itemize}
+
+  \item \textbf{Training Considerations}:
+  \begin{itemize}
+    \item Use mini-batch SGD, Adam, etc.
+    \item Regularization: dropout, weight decay, batch norm.
+    \item Monitor with training/validation curves to avoid overfitting.
+  \end{itemize}
+
+  \item \textbf{Vanishing Gradients}: Sigmoid and tanh activations can squash gradients toward zero, slowing training in deep networks. ReLU alleviates this by maintaining gradient flow for positive values.
+  
+\end{itemize}
+
+\section*{Activation Functions Summary}
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|>{\raggedright}p{3.5cm}|>{\raggedright\arraybackslash}p{5.5cm}|>{\raggedright\arraybackslash}p{5.5cm}|}
+\hline
+\textbf{Name} & \textbf{Formula} & \textbf{Notes} \\
+\hline
+Sigmoid & $\sigma(z) = \frac{1}{1 + e^{-z}}$ & Output in $(0,1)$, used for binary classification; prone to vanishing gradients. \\
+\hline
+Tanh & $\tanh(z) = \frac{e^z - e^{-z}}{e^z + e^{-z}}$ & Output in $(-1,1)$, zero-centered; also prone to vanishing gradients. \\
+\hline
+ReLU & $\text{ReLU}(z) = \max(0, z)$ & Fast, sparse activations; avoids vanishing gradient but not zero gradient for $z<0$. \\
+\hline
+Leaky ReLU & $\text{LeakyReLU}(z) = \begin{cases} z, & z \ge 0 \\ \alpha z, & z < 0 \end{cases}$ & Allows small gradient when $z<0$; commonly $\alpha=0.01$. \\
+\hline
+ELU & $\text{ELU}(z) = \begin{cases} z, & z \ge 0 \\ \alpha(e^z - 1), & z < 0 \end{cases}$ & Smooth and non-zero-centered; improves learning speed. \\
+\hline
+Softmax & $\text{softmax}(z_i) = \frac{e^{z_i}}{\sum_j e^{z_j}}$ & Converts logits into a probability distribution; used for multiclass classification. \\
+\hline
+\end{tabular}
+\end{center}
+
+\section*{Distance Metrics Summary}
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|p{3cm}|p{4.5cm}|p{4cm}|p{4cm}|}
+\hline
+\textbf{Metric} & \textbf{Formula} & \textbf{Properties} & \textbf{Use Cases} \\
+\hline
+\textbf{Euclidean} & $\sqrt{\sum_i (x_i - y_i)^2}$ & L2 norm; sensitive to scale and outliers & $k$-NN, clustering, embeddings \\
+\hline
+\textbf{Manhattan} & $\sum_i |x_i - y_i|$ & L1 norm; more robust to outliers than Euclidean & Sparse or grid-like data, text features \\
+\hline
+\textbf{Cosine} & $1 - \frac{\mathbf{x} \cdot \mathbf{y}}{\|\mathbf{x}\|\|\mathbf{y}\|}$ & Measures angle; ignores magnitude & Text similarity, high-dimensional spaces \\
+\hline
+\textbf{Jaccard} & $1 - \frac{|A \cap B|}{|A \cup B|}$ & Set-based dissimilarity (binary data) & Recommender systems, set matching \\
+\hline
+\textbf{Minkowski} & $\left(\sum_i |x_i - y_i|^p\right)^{1/p}$ & Generalized distance metric; includes L1 and L2 & Custom distance tuning via $p$ \\
+\hline
+\textbf{Mahalanobis} & $\sqrt{(\mathbf{x} - \mathbf{y})^\top S^{-1} (\mathbf{x} - \mathbf{y})}$ & Accounts for feature correlation using covariance $S$ & Multivariate data, outlier detection \\
+\hline
+\end{tabular}
+\end{center}
+
+
+\vfill
+\begin{center}
+  \rule{0.6\linewidth}{0.4pt}\\
+  \small Last compiled: \today
+\end{center}
+
+\end{document}

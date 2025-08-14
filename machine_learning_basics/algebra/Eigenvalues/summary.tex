@@ -1,0 +1,107 @@
+% =====================================================================
+% Eigenvalues, Eigenvectors, and Applications — Linear Algebra Notes (Module 5)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+% ---------------------------------------------------------------------
+% Packages
+% ---------------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{microtype}
+\geometry{margin=1in}
+
+\setlist[itemize]{nosep,leftmargin=*}
+\setlist[enumerate]{nosep,leftmargin=*}
+
+% ---------------------------------------------------------------------
+% Document
+% ---------------------------------------------------------------------
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Eigenvalues, Eigenvectors, and PageRank --- Summary Notes}\\[0.5em]
+  \rule{\linewidth}{0.4pt}
+\end{center}
+
+\section*{1. Eigenvalues and Eigenvectors}
+\begin{itemize}
+  \item For a square matrix \( A \in \mathbb{R}^{n \times n} \), an \textbf{eigenvector} \( \mathbf{v} \ne \mathbf{0} \) and \textbf{eigenvalue} \( \lambda \in \mathbb{R} \) satisfy:
+  \[
+    A \mathbf{v} = \lambda \mathbf{v}
+  \]
+  \item \( \mathbf{v} \) is unchanged in direction by the transformation \( A \); only scaled by \( \lambda \).
+\end{itemize}
+
+\section*{2. Special Eigenvalue Cases}
+\begin{itemize}
+  \item \( \lambda = 0 \): Matrix is singular (non-invertible).
+  \item Repeated eigenvalues: may result in fewer than \( n \) independent eigenvectors.
+  \item Diagonal matrices: eigenvalues are diagonal entries; eigenvectors are standard basis vectors.
+\end{itemize}
+
+\section*{3. Finding Eigenvalues and Eigenvectors}
+\begin{itemize}
+  \item Solve the \textbf{characteristic equation}:
+  \[
+    \det(A - \lambda I) = 0
+  \]
+  \item For each eigenvalue \( \lambda \), solve:
+  \[
+    (A - \lambda I)\mathbf{v} = \mathbf{0}
+  \]
+  \item Eigenvectors lie in the \textbf{null space} of \( A - \lambda I \).
+\end{itemize}
+
+\section*{4. Diagonalization and Change of Basis}
+\begin{itemize}
+  \item If \( A \) has \( n \) independent eigenvectors, then:
+  \[
+    A = P D P^{-1}
+  \]
+  where:
+  \begin{itemize}
+    \item \( D \): diagonal matrix of eigenvalues
+    \item \( P \): matrix with eigenvectors as columns
+  \end{itemize}
+  \item Useful for computing powers of \( A \):
+  \[
+    A^k = P D^k P^{-1}
+  \]
+\end{itemize}
+
+\section*{5. Application: Google PageRank}
+\begin{itemize}
+  \item Represent the web as a \textbf{transition matrix} \( M \) where \( M_{ij} \) is the probability of moving from page \( j \) to page \( i \).
+  \item The \textbf{PageRank vector} \( \mathbf{r} \) satisfies:
+  \[
+    M \mathbf{r} = \mathbf{r}
+  \]
+  \item \( \mathbf{r} \) is the \textbf{eigenvector} of \( M \) associated with eigenvalue \( \lambda = 1 \) (the steady state).
+  \item Used to rank webpages based on their importance.
+\end{itemize}
+
+\section*{6. Course Summary}
+\begin{itemize}
+  \item Learned key concepts:
+  \begin{itemize}
+    \item Vectors and projections
+    \item Matrix operations and transformations
+    \item Determinants and inverses
+    \item Orthogonal transformations and Gram–Schmidt
+    \item Eigenvalues, diagonalization, and applications
+  \end{itemize}
+  \item Applications in machine learning, data analysis, physics, and search algorithms.
+\end{itemize}
+
+\vfill
+\begin{center}
+  \rule{0.6\linewidth}{0.4pt}\\
+  \small Last compiled: \today
+\end{center}
+
+\end{document}

@@ -1,0 +1,227 @@
+\documentclass[11pt,a4paper]{article}
+
+% ---------------------------------------------------------------------
+% Packages
+% ---------------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tikz}
+\geometry{margin=1in}
+\setlist[itemize]{nosep,leftmargin=*}
+\setlist[enumerate]{nosep,leftmargin=*}
+
+% ---------------------------------------------------------------------
+% Document
+% ---------------------------------------------------------------------
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Data Structures — Quick Cheat Sheet}\\[0.5em]
+  \rule{\linewidth}{0.5pt}
+\end{center}
+
+% ================================
+\section*{1. Arrays}
+% ================================
+\begin{itemize}
+  \item Fixed-size, contiguous memory allocation.
+  \item \textbf{Operations}: Access (O(1)), Insert/Delete (O(n)), Search (O(n))
+  \item \textbf{Applications}: Lookup tables, matrix representation, buffers
+\end{itemize}
+
+% ================================
+\section*{2. Linked Lists}
+% ================================
+\textbf{Types}: Singly, Doubly, Circular\\
+\textbf{Structure}: Nodes with data + pointer(s)
+\begin{itemize}
+  \item \textbf{Advantages}: Dynamic memory allocation, efficient insert/delete
+  \item \textbf{Disadvantages}: O(n) access time, overhead of pointers, can not be used for random access(must traverse the list)
+  \item \textbf{Time Complexities}:
+    \begin{itemize}
+      \item Search: O(n)
+      \item Insert/Delete at head: O(1)
+      \item Insert/Delete at tail or index: O(n)
+    \end{itemize}
+\end{itemize}
+
+% ================================
+\section*{3. Stacks (LIFO)}
+% ================================
+\textbf{Operations}: \texttt{push()}, \texttt{pop()}, \texttt{peek()}
+\begin{itemize}
+  \item \textbf{Use cases}: Function calls, undo feature, expression parsing, recursion
+  \item \textbf{Time Complexity}: All operations O(1)
+  \item \textbf{topological sort}: Use DFS+Stack to store order.
+\end{itemize}
+
+% ================================
+\section*{4. Queues (FIFO)}
+% ================================
+\textbf{Types}: Normal Queue, Circular Queue, Deque, Priority Queue
+\begin{itemize}
+  \item \textbf{Operations}: \texttt{enqueue()}, \texttt{dequeue()}
+  \item \textbf{Time Complexity}: O(1) for enqueue/dequeue in array or linked list
+\end{itemize}
+
+% ================================
+\subsection*{Deque}
+% ================================
+\textbf{Deque}: Double-ended queue, can insert/delete from both ends, support both FIFO and LIFO:
+\begin{itemize}
+  \item \textbf{Operations}: \texttt{push\_front()}, \texttt{push\_back()}, \texttt{pop\_front()}, \texttt{pop\_back()}, \texttt{peek\_front()}, \texttt{peek\_back()}
+  \item \textbf{Time Complexity}: O(1) for all operations
+\end{itemize}
+
+% ================================
+\section*{5. Trees}
+% ================================
+\textbf{Binary Tree, Binary Search Tree (BST), AVL Tree}
+\begin{itemize}
+  \item \textbf{BST Rule}: Left subtree $<$ root $<$ right subtree
+  \item \textbf{Traversals}:
+    \begin{itemize}
+      \item Inorder (LNR), Preorder (NLR), Postorder (LRN)
+    \end{itemize}
+  \item \textbf{Operations (BST)}: Search, Insert, Delete — Average: O(log n), Worst: O(n)
+  \item \textbf{Balanced Trees}: AVL (rotations, maintain full sorted order in in-order traversal), Red-Black Tree (color rules)
+\end{itemize}
+
+% ================================
+\section*{6. Heaps}
+% ================================
+\textbf{Binary Heap (Min/Max)}, implemented as array
+\begin{itemize}
+  \item \textbf{Min-Heap}: Parent $\leq$ children
+  \item \textbf{Operations}: Insert O(log n), Delete-min O(log n)(can only delete the root: min or max for min-heap and max-heap), Find-min O(1)
+  \item \textbf{Used in}: Priority Queues, Heap Sort
+\end{itemize}
+
+% ================================
+\section*{7. Hash Tables}
+% ================================
+\begin{itemize}
+  \item \textbf{Store (key, value)} pairs with O(1) average access
+  \item \textbf{Collisions}: Resolved using chaining or open addressing -> this will lead to O(n) worst case(poor hash function and many collisions)
+  \item \textbf{Load factor} affects performance
+\end{itemize}
+
+% ================================
+\section*{8. Graphs}
+% ================================
+\begin{itemize}
+  \item \textbf{Types}: Directed/Undirected, Weighted/Unweighted
+  \item \textbf{Representation}:
+    \begin{itemize}
+      \item Adjacency Matrix: $O(V^2)$ space
+      \item Adjacency List: $O(V + E)$ space
+    \end{itemize}
+  \item \textbf{Traversals}: BFS (queue), DFS (stack/recursion)
+  \item \textbf{Algorithms}: Dijkstra, Prim, Kruskal, Topological Sort
+\end{itemize}
+
+% ================================
+\section*{9. Time Complexity Summary}
+% ================================
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Data Structure} & \textbf{Access} & \textbf{Search} & \textbf{Insert/Delete} \\
+\hline
+Array        & O(1)   & O(n)   & O(n) \\
+Linked List  & O(n)   & O(n)   & O(1) at head \\
+Stack        & O(n)   & O(n)   & O(1) \\
+Queue        & O(n)   & O(n)   & O(1) \\
+BST (avg)    & O(log n) & O(log n) & O(log n) \\
+BST (worst)  & O(n)   & O(n)   & O(n) \\
+Heap         & N/A    & O(n)   & O(log n) \\
+Hash Table   & N/A    & O(1) avg / O(n) worst & O(1) avg \\
+\hline
+\end{tabular}
+\end{center}
+
+% ================================
+\section*{10. Sort Algorithms}
+% ================================
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|p{3.2cm}|p{3.2cm}|p{2.5cm}|p{2.5cm}|p{3.5cm}|}
+\hline
+\textbf{Algorithm} & \textbf{Time (Average)} & \textbf{Time (Worst)} & \textbf{Space} & \textbf{Notes} \\
+\hline
+\textbf{Bubble Sort} & $O(n^2)$ & $O(n^2)$ & $O(1)$ & Simple, stable, in-place; rarely used in practice \\
+\hline
+\textbf{Selection Sort} & $O(n^2)$ & $O(n^2)$ & $O(1)$ & In-place, not stable, always makes $n-1$ swaps \\
+\hline
+\textbf{Insertion Sort} & $O(n^2)$ & $O(n^2)$ & $O(1)$ & In-place, stable; efficient for nearly sorted arrays \\
+\hline
+\textbf{Merge Sort} & $O(n \log n)$ & $O(n \log n)$ & $O(n)$ & Stable, not in-place; uses divide-and-conquer \\
+\hline
+\textbf{Quick Sort} & $O(n \log n)$ & $O(n^2)$ & $O(\log n)$ & In-place, not stable; fast in practice, randomized pivot helps \\
+\hline
+\textbf{Heap Sort} & $O(n \log n)$ & $O(n \log n)$ & $O(1)$ & In-place, not stable; uses binary heap \\
+\hline
+\textbf{Radix Sort} & $O(nk)$ & $O(nk)$ & $O(n + k)$ & Not comparison-based; suitable for fixed-length integers \\
+\hline
+\textbf{Counting Sort} & $O(n + k)$ & $O(n + k)$ & $O(n + k)$ & Not comparison-based; good for small integer range; stable \\
+\hline
+\end{tabular}
+\end{center}
+
+% ================================
+\section*{11. Tree Traversals}
+% ================================
+\begin{itemize}
+  \item \textbf{In-order (LNR)}: Left → Node → Right \hfill (gives sorted order for BST)
+  \item \textbf{Pre-order (NLR)}: Node → Left → Right \hfill (used for copying tree)
+  \item \textbf{Post-order (LRN)}: Left → Right → Node \hfill (used to delete tree)
+  \item \textbf{Level-order}: Breadth-first using a queue
+\end{itemize}
+
+% ================================
+\section*{12. Heap Operations Summary}
+% ================================
+\begin{itemize}
+  \item \textbf{Insert}: Add new element at end, then "bubble up" → O(log n)
+  \item \textbf{Delete-Min/Max}: Remove root, move last element to root, "heapify down" → O(log n)
+  \item \textbf{Find-Min/Max}: Access root → O(1)
+  \item \textbf{Heapify}: Build a heap from array → O(n)
+\end{itemize}
+
+% ================================
+\section*{13. BFS vs DFS Visual Comparison}
+% ================================
+\begin{center}
+\begin{tikzpicture}[level distance=1.2cm,
+  level 1/.style={sibling distance=2.8cm},
+  level 2/.style={sibling distance=1.4cm},
+  every node/.style={circle,draw}]
+  \node {A}
+    child {node {B}
+      child {node {D}}
+      child {node {E}}
+    }
+    child {node {C}
+      child {node {F}}
+      child {node {G}}
+    };
+\end{tikzpicture}
+\end{center}
+
+\textbf{BFS Order}: A → B → C → D → E → F → G\\
+\textbf{DFS Order (Pre-order)}: A → B → D → E → C → F → G
+
+\vfill
+\begin{center}
+  \rule{0.6\linewidth}{0.4pt}\\
+  \small Last compiled: \today
+\end{center}
+
+\end{document}

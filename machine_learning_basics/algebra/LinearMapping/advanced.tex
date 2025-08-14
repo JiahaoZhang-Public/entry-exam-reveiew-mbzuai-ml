@@ -1,0 +1,116 @@
+% =====================================================================
+% Advanced Matrix Operations — Linear Algebra Notes (Module 4)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+% ---------------------------------------------------------------------
+% Packages
+% ---------------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{microtype}
+\geometry{margin=1in}
+
+\setlist[itemize]{nosep,leftmargin=*}
+\setlist[enumerate]{nosep,leftmargin=*}
+
+% ---------------------------------------------------------------------
+% Document
+% ---------------------------------------------------------------------
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Advanced Matrix Operations --- Summary Notes}\\[0.5em]
+  \rule{\linewidth}{0.4pt}
+\end{center}
+
+\section*{1. Einstein Summation Convention}
+\begin{itemize}
+  \item A compact notation where repeated indices imply summation:
+  \[
+    a_i b_i = \sum_i a_i b_i, \quad A_{ij} x_j = \sum_j A_{ij} x_j
+  \]
+  \item Widely used in physics, tensor algebra, and matrix calculus.
+\end{itemize}
+
+\section*{2. Change of Basis with Matrices}
+\begin{itemize}
+  \item Let \( B \) and \( B' \) be two bases of \( \mathbb{R}^n \). The change of basis matrix \( P \) satisfies:
+  \[
+    [\mathbf{v}]_{B'} = P^{-1}[\mathbf{v}]_B
+  \quad \text{or} \quad 
+    [\mathbf{v}]_B = P[\mathbf{v}]_{B'}
+  \]
+  \item Coordinates change, but the geometric vector remains the same.
+\end{itemize}
+
+\section*{3. Transforming Linear Maps Under Basis Change}
+\begin{itemize}
+  \item Given a transformation \( A \), its form under the new basis becomes:
+  \[
+    A' = P^{-1} A P
+  \]
+  \item This conjugation preserves the action of the transformation in a new coordinate system.
+\end{itemize}
+
+\section*{4. Orthogonal Matrices}
+\begin{itemize}
+  \item A matrix \( Q \in \mathbb{R}^{n \times n} \) is orthogonal if:
+  \[
+    Q^\top Q = I \quad \Rightarrow \quad Q^{-1} = Q^\top
+  \]
+  \item Properties:
+  \begin{itemize}
+    \item Preserves lengths and angles
+    \item Represents rotations and reflections
+    \item Columns and rows form an orthonormal basis
+  \end{itemize}
+\end{itemize}
+
+\section*{5. Gram–Schmidt Orthonormalization}
+\begin{itemize}
+  \item Converts a linearly independent set \( \{ \mathbf{v}_1, \dots, \mathbf{v}_n \} \) into an orthonormal set:
+  \[
+    \mathbf{u}_1 = \mathbf{v}_1,\quad
+    \mathbf{u}_2 = \mathbf{v}_2 - \operatorname{proj}_{\mathbf{u}_1} \mathbf{v}_2,\quad \dots
+  \]
+  \item Normalize: \( \mathbf{e}_i = \frac{\mathbf{u}_i}{\|\mathbf{u}_i\|} \)
+\end{itemize}
+
+\section*{6. Reflection Transformations (Example)}
+\begin{itemize}
+  \item Reflections are orthogonal transformations with determinant \( -1 \).
+  \item Example: reflection across the line \( x = y \)
+  \[
+    R = \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}
+  \]
+  \item Applications:
+  \begin{itemize}
+    \item Image processing
+    \item Geometric modeling
+    \item Physics and symmetry analysis
+  \end{itemize}
+\end{itemize}
+
+\section*{7. Computational Applications}
+\begin{itemize}
+  \item Use code to:
+  \begin{itemize}
+    \item Apply basis changes to vectors
+    \item Implement orthogonal transformations
+    \item Simulate reflections or projections
+  \end{itemize}
+  \item Tools: Python + NumPy, MATLAB
+\end{itemize}
+
+\vfill
+\begin{center}
+  \rule{0.6\linewidth}{0.4pt}\\
+  \small Last compiled: \today
+\end{center}
+
+\end{document}

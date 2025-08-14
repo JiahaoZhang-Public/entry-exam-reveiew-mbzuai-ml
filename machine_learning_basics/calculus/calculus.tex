@@ -1,0 +1,62 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{multicol}
+\usepackage{enumitem}
+\geometry{margin=1in}
+
+\title{\textbf{Calculus Note Sheet: Derivative Rules}}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{multicols}{2}
+
+\section*{1. Basic Derivatives}
+\begin{align*}
+\frac{d}{dx}[c] &= 0 \quad (\text{constant}) \\
+\frac{d}{dx}[x] &= 1 \\
+\frac{d}{dx}[x^n] &= nx^{n-1} \\
+\frac{d}{dx}[\sqrt{x}] &= \frac{1}{2\sqrt{x}} \\
+\frac{d}{dx}[\frac{1}{x}] &= -\frac{1}{x^2}
+\end{align*}
+
+\section*{2. Sum and Difference Rule}
+\[
+\frac{d}{dx}[f(x) \pm g(x)] = f'(x) \pm g'(x)
+\]
+
+\section*{3. Product Rule}
+\[
+\frac{d}{dx}[f(x)g(x)] = f'(x)g(x) + f(x)g'(x)
+\]
+
+\section*{4. Quotient Rule}
+\[
+\frac{d}{dx}\left[\frac{f(x)}{g(x)}\right] = 
+\frac{f'(x)g(x) - f(x)g'(x)}{[g(x)]^2}
+\]
+
+\section*{5. Chain Rule}
+If \( y = f(g(x)) \), then:
+\[
+\frac{dy}{dx} = f'(g(x)) \cdot g'(x)
+\]
+
+\section*{6. Common Function Derivatives}
+\begin{align*}
+\frac{d}{dx}[\ln x] &= \frac{1}{x} \\
+\frac{d}{dx}[\log_a x] &= \frac{1}{x \ln a} \\
+\frac{d}{dx}[e^x] &= e^x \\
+\frac{d}{dx}[a^x] &= a^x \ln a \\
+\frac{d}{dx}[\sin x] &= \cos x \\
+\frac{d}{dx}[\cos x] &= -\sin x \\
+\frac{d}{dx}[\tan x] &= \sec^2 x \\
+\frac{d}{dx}[\arcsin x] &= \frac{1}{\sqrt{1 - x^2}} \\
+\frac{d}{dx}[\arccos x] &= -\frac{1}{\sqrt{1 - x^2}} \\
+\frac{d}{dx}[\arctan x] &= \frac{1}{1 + x^2}
+\end{align*}
+
+\end{multicols}
+\end{document}w

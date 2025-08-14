@@ -1,0 +1,135 @@
+% =====================================================================
+% Eigenvalues and Eigenvectors — Exam Practice Worksheet
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\geometry{margin=1in}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Linear Algebra — Eigenvalue Module Practice}
+\rhead{Page \thepage}
+
+\titleformat{\section}{\large\bfseries}{Problem \thesection}{1em}{}
+\renewcommand{\baselinestretch}{1.2}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE\textbf{Eigenvalues and Eigenvectors — Practice Exam}}\\[0.5em]
+    \textit{Time recommended: ~25 minutes per problem} \\[1em]
+    \rule{\linewidth}{0.4pt}
+\end{center}
+
+\vspace{1em}
+
+\section{Compute Eigenvalues and Eigenvectors}
+Given the matrix:
+\[
+A = \begin{bmatrix}
+4 & 2 \\
+1 & 3
+\end{bmatrix}
+\]
+\begin{enumerate}[label=(\alph*)]
+    \item Find the eigenvalues of \( A \)
+    \item For each eigenvalue, find a corresponding eigenvector
+\end{enumerate}
+
+\vspace{6cm}
+
+\section{Check if a Given Vector is an Eigenvector}
+Let \( B = \begin{bmatrix} 2 & 1 \\ 0 & 3 \end{bmatrix} \) and \( \mathbf{v} = \begin{bmatrix} 1 \\ 1 \end{bmatrix} \).
+\begin{enumerate}[label=(\alph*)]
+    \item Compute \( B\mathbf{v} \)
+    \item Is \( \mathbf{v} \) an eigenvector of \( B \)? Justify your answer.
+\end{enumerate}
+
+\vspace{6cm}
+
+\section{Characteristic Polynomial and Eigenvectors}
+Given matrix
+\[
+C = \begin{bmatrix}
+6 & -2 \\
+2 & 2
+\end{bmatrix}
+\]
+\begin{enumerate}[label=(\alph*)]
+    \item Find the characteristic polynomial of \( C \)
+    \item Compute the eigenvalues
+    \item Find an eigenvector for the smaller eigenvalue
+\end{enumerate}
+
+\vspace{6cm}
+
+\section{Diagonalization and Application}
+Let
+\[
+D = \begin{bmatrix}
+5 & 0 \\
+2 & 3
+\end{bmatrix}
+\]
+\begin{enumerate}[label=(\alph*)]
+    \item Determine if \( D \) is diagonalizable
+    \item If so, find matrices \( P \), \( D_{\text{diag}} \) such that \( D = P D_{\text{diag}} P^{-1} \)
+    \item Compute \( D^3 \) using diagonalization
+\end{enumerate}
+
+\vspace{4cm}
+
+\newpage
+\begin{center}
+  {\LARGE\bfseries Answer Key}
+\end{center}
+
+\section*{1. Eigenvalues and Eigenvectors}
+\begin{itemize}
+  \item Characteristic polynomial:
+  \[
+  \det(A - \lambda I) = (4 - \lambda)(3 - \lambda) - 2 = \lambda^2 - 7\lambda + 10
+  \Rightarrow \lambda = 5,\, 2
+  \]
+  \item \( \lambda = 5 \Rightarrow (A - 5I)\mathbf{v} = 0 \Rightarrow \mathbf{v}_1 = \begin{bmatrix} 2 \\ 1 \end{bmatrix} \)
+  \item \( \lambda = 2 \Rightarrow \mathbf{v}_2 = \begin{bmatrix} 1 \\ -1 \end{bmatrix} \)
+\end{itemize}
+
+\section*{2. Check Eigenvector}
+\[
+B\mathbf{v} = \begin{bmatrix} 3 \\ 3 \end{bmatrix}, \quad \text{not a scalar multiple of } \mathbf{v}
+\Rightarrow \mathbf{v} \text{ is not an eigenvector}
+\]
+
+\section*{3. Characteristic Polynomial}
+\begin{itemize}
+  \item \( \det(C - \lambda I) = (6 - \lambda)(2 - \lambda) + 4 = \lambda^2 - 8\lambda + 16 \)
+  \item Eigenvalue: \( \lambda = 4 \) (double root)
+  \item Solve \( (C - 4I)\mathbf{v} = 0 \Rightarrow \begin{bmatrix} 2 & -2 \\ 2 & -2 \end{bmatrix} \Rightarrow \mathbf{v} = \begin{bmatrix} 1 \\ 1 \end{bmatrix} \)
+\end{itemize}
+
+\section*{4. Diagonalization}
+\begin{itemize}
+  \item Characteristic polynomial:
+  \[
+  \det(D - \lambda I) = (5 - \lambda)(3 - \lambda)
+  \Rightarrow \lambda = 5,\, 3 \text{ — distinct eigenvalues}
+  \]
+  \item \( D \) is diagonalizable.
+  \item Eigenvectors:
+  \[
+  \lambda = 5 \Rightarrow \mathbf{v}_1 = \begin{bmatrix} 1 \\ 0 \end{bmatrix}, \quad
+  \lambda = 3 \Rightarrow \mathbf{v}_2 = \begin{bmatrix} 0 \\ 1 \end{bmatrix}
+  \]
+  \item \( P = I, D^3 = \text{diag}(5^3, 3^3) = \begin{bmatrix} 125 & 0 \\ 0 & 27 \end{bmatrix} \)
+\end{itemize}
+
+\end{document}

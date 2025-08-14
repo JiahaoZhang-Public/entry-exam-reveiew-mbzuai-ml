@@ -1,0 +1,187 @@
+% =====================================================================
+% Probability Theory — Quick Note Sheet
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+% ---------------------------------------------------------------------
+% Packages
+% ---------------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{microtype}
+\geometry{margin=1in}
+
+\setlist[itemize]{nosep,leftmargin=*}
+\setlist[enumerate]{nosep,leftmargin=*}
+
+% ---------------------------------------------------------------------
+% Document
+% ---------------------------------------------------------------------
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Probability Theory --- Quick Notes}\\[0.5em]
+  \rule{\linewidth}{0.4pt}
+\end{center}
+
+\section*{1. Basic Terminology}
+\begin{itemize}
+  \item \textbf{Experiment}: Procedure with uncertain outcome (e.g.\ roll a die).
+  \item \textbf{Sample Space} $\Omega$: Set of all possible outcomes.
+  \item \textbf{Event}: Any subset $A \subseteq \Omega$.
+  \item \textbf{Outcome}: A single element $\omega \in \Omega$.
+\end{itemize}
+
+\section*{2. Kolmogorov Axioms}
+\begin{enumerate}[label=\textbf{A\arabic*.}]
+  \item (Non-negativity) $P(A) \ge 0$ for all events $A$.
+  \item (Normalization) $P(\Omega)=1$.
+  \item (Finite Additivity) If $A\cap B=\varnothing$, then
+        $P(A\cup B)=P(A)+P(B)$.
+\end{enumerate}
+
+\section*{3. Conditional Probability and Independence}
+\begin{itemize}
+  \item Conditional probability:
+        \[
+          P(A\mid B)=\frac{P(A\cap B)}{P(B)},\qquad P(B)>0.
+        \]
+  \item Independence ($A\perp B$):
+        \[
+          P(A\cap B)=P(A)\,P(B) \quad\Longleftrightarrow\quad
+          P(A\mid B)=P(A).
+        \]
+\end{itemize}
+
+\section*{4. Bayes' Theorem}
+\[
+  P(A\mid B)=\frac{P(B\mid A)\,P(A)}{P(B)},\qquad P(B)>0.
+\]
+
+\section*{5. Random Variables (RVs)}
+\begin{itemize}
+  \item Function $X:\Omega \to \mathbb{R}$ assigning a number to each outcome.
+  \item \textbf{Discrete} RV: countable range (e.g.\ Binomial).  
+        \textbf{Continuous} RV: uncountable range (e.g.\ Normal).
+\end{itemize}
+
+\section*{6. Distributions}
+\begin{itemize}
+  \item \textbf{PMF} (discrete): $p_X(x)=P(X=x)$.
+  \item \textbf{PDF} (continuous): $f_X(x)$ with
+        $P(a\le X\le b)=\displaystyle\int_{a}^{b} f_X(x)\,dx$.
+  \item \textbf{CDF}: $F_X(x)=P(X\le x)$ (works for both types).
+\end{itemize}
+
+\section*{7. Expectation and Variance}
+
+\begin{align*}
+  \mathbb{E}[X] &=
+      \begin{cases}
+        \sum_x x\,p_X(x) & (\text{discrete}),\\[4pt]
+        \int_{-\infty}^{\infty} x\,f_X(x)\,dx & (\text{continuous}),
+      \end{cases}\\[6pt]
+  \operatorname{Var}(X) &= \mathbb{E}\!\left[(X - \mathbb{E}[X])^2\right]
+                        = \mathbb{E}[X^2] - \mathbb{E}[X]^2
+\end{align*}
+
+\subsection*{Properties}
+\begin{itemize}
+  \item \textbf{Linearity of Expectation (always holds):}
+  \[
+    \mathbb{E}[aX + bY + c] = a\mathbb{E}[X] + b\mathbb{E}[Y] + c
+  \]
+  \item \textbf{Expectation of a function:}
+  \[
+    \mathbb{E}[g(X)] =
+    \begin{cases}
+      \sum_x g(x)\,p_X(x) & (\text{discrete})\\[4pt]
+      \int_{-\infty}^{\infty} g(x)\,f_X(x)\,dx & (\text{continuous})
+    \end{cases}
+  \]
+  \item \textbf{Scaling and shifting variance:}
+  \[
+    \operatorname{Var}(aX + b) = a^2 \operatorname{Var}(X)
+  \]
+  \item \textbf{Covariance:}
+  \[
+    \operatorname{Cov}(X, Y) = \mathbb{E}[(X - \mathbb{E}[X])(Y - \mathbb{E}[Y])]
+    = \mathbb{E}[XY] - \mathbb{E}[X]\mathbb{E}[Y]
+  \]
+  \item \textbf{Variance of a sum:}
+  \[
+    \operatorname{Var}(X + Y) =
+    \begin{cases}
+      \operatorname{Var}(X) + \operatorname{Var}(Y) & \text{if } X \perp Y\\[4pt]
+      \operatorname{Var}(X) + \operatorname{Var}(Y) + 2\operatorname{Cov}(X, Y) & \text{general case}
+    \end{cases}
+  \]
+\end{itemize}
+
+\section*{8. Common Distributions (Key Facts)}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|l|l|l|}
+\hline
+\textbf{Distribution} & \textbf{PMF/PDF} & \( \mathbb{E}[X] \) & \( \operatorname{Var}(X) \) \\
+\hline
+Bernoulli($p$) &
+$P(X=1)=p,\;P(X=0)=1-p$ &
+$p$ &
+$p(1-p)$ \\
+\hline
+Binomial($n,p$) &
+$P(X=k)=\binom{n}{k}p^k(1-p)^{n-k}$ &
+$np$ &
+$np(1-p)$ \\
+\hline
+Geometric($p$) &
+$P(X=k)=(1-p)^{k-1}p,\;k\ge1$ &
+$\dfrac{1}{p}$ &
+$\dfrac{1-p}{p^2}$ \\
+\hline
+Poisson($\lambda$) &
+$P(X=k)=\dfrac{\lambda^k e^{-\lambda}}{k!}$ &
+$\lambda$ &
+$\lambda$ \\
+\hline
+Uniform($a,b$) &
+$f(x)=\dfrac{1}{b-a},\;x\in[a,b]$ &
+$\dfrac{a + b}{2}$ &
+$\dfrac{(b - a)^2}{12}$ \\
+\hline
+Normal($\mu, \sigma^2$) &
+$\dfrac{1}{\sqrt{2\pi\sigma^2}} e^{-(x-\mu)^2/2\sigma^2}$ &
+$\mu$ &
+$\sigma^2$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\section*{9. Modes of Probability}
+\begin{itemize}
+  \item \textbf{Classical}: symmetry/counting.
+  \item \textbf{Frequentist}: long-run relative frequency.
+  \item \textbf{Axiomatic}: abstract axioms \(\rightarrow\) general theory.
+\end{itemize}
+
+\section*{10. Useful Identities}
+\begin{itemize}
+  \item \textbf{Law of Total Probability:}
+        \(P(A)=\sum_i P(A\mid B_i)\,P(B_i)\) for any partition $\{B_i\}$.
+  \item \textbf{Complement Rule:} $P(A^c)=1-P(A)$.
+  \item \textbf{Union Bound:} $P(A\cup B)\le P(A)+P(B)$ (general case).
+\end{itemize}
+
+\vfill
+\begin{center}
+  \rule{0.6\linewidth}{0.4pt}\\
+  \small Last compiled: \today
+\end{center}
+
+\end{document}

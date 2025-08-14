@@ -1,0 +1,96 @@
+% =====================================================================
+% Vector Fundamentals — Linear Algebra Notes (Module 2)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+% ---------------------------------------------------------------------
+% Packages
+% ---------------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{microtype}
+\geometry{margin=1in}
+
+\setlist[itemize]{nosep,leftmargin=*}
+\setlist[enumerate]{nosep,leftmargin=*}
+
+% ---------------------------------------------------------------------
+% Document
+% ---------------------------------------------------------------------
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Vector Fundamentals --- Summary Notes}\\[0.5em]
+  \rule{\linewidth}{0.4pt}
+\end{center}
+
+\section*{1. Vector Basics}
+\begin{itemize}
+  \item A vector \( \mathbf{v} \in \mathbb{R}^n \) is an ordered list of numbers with direction and magnitude.
+  \item The \textbf{magnitude} or \textbf{norm} of a vector:
+  \[
+  \|\mathbf{v}\| = \sqrt{v_1^2 + v_2^2 + \dots + v_n^2}
+  \]
+\end{itemize}
+
+\section*{2. Dot Product and Angle Between Vectors}
+\begin{itemize}
+  \item The \textbf{dot product} of \( \mathbf{u}, \mathbf{v} \in \mathbb{R}^n \):
+  \[
+  \mathbf{u} \cdot \mathbf{v} = \sum_{i=1}^n u_i v_i
+  \]
+  \item Geometric interpretation:
+  \[
+  \mathbf{u} \cdot \mathbf{v} = \|\mathbf{u}\| \|\mathbf{v}\| \cos\theta
+  \quad \Rightarrow \quad 
+  \cos\theta = \frac{\mathbf{u} \cdot \mathbf{v}}{\|\mathbf{u}\| \|\mathbf{v}\|}
+  \]
+  \item If \( \mathbf{u} \cdot \mathbf{v} = 0 \), then \( \mathbf{u} \perp \mathbf{v} \) (orthogonal).
+\end{itemize}
+
+\section*{3. Projection of a Vector}
+\begin{itemize}
+  \item The projection of \( \mathbf{v} \) onto \( \mathbf{u} \) is:
+  \[
+  \operatorname{proj}_{\mathbf{u}} \mathbf{v} = 
+  \left( \frac{\mathbf{v} \cdot \mathbf{u}}{\|\mathbf{u}\|^2} \right) \mathbf{u}
+  \]
+  \item Geometrically, this is the component of \( \mathbf{v} \) in the direction of \( \mathbf{u} \).
+\end{itemize}
+
+\section*{4. Change of Basis}
+\begin{itemize}
+  \item A \textbf{basis} is a set of vectors that are linearly independent and span a vector space.
+  \item Any vector \( \mathbf{v} \in \mathbb{R}^n \) can be uniquely written as:
+  \[
+  \mathbf{v} = c_1 \mathbf{b}_1 + \dots + c_n \mathbf{b}_n
+  \]
+  where \( \{ \mathbf{b}_1, \dots, \mathbf{b}_n \} \) is a basis.
+  \item \textbf{Change of basis matrix} \( P \) converts coordinates from one basis to another:
+  \[
+  [\mathbf{v}]_{\text{new}} = P^{-1} [\mathbf{v}]_{\text{old}}
+  \]
+\end{itemize}
+
+\section*{5. Linear Independence and Vector Spaces}
+\begin{itemize}
+  \item Vectors \( \{ \mathbf{v}_1, \dots, \mathbf{v}_k \} \) are \textbf{linearly independent} if:
+  \[
+  c_1 \mathbf{v}_1 + \dots + c_k \mathbf{v}_k = \mathbf{0}
+  \Rightarrow c_1 = \dots = c_k = 0
+  \]
+  \item A \textbf{vector space} is a set closed under vector addition and scalar multiplication.
+  \item The \textbf{dimension} of a vector space is the number of vectors in a basis.
+\end{itemize}
+
+\vfill
+\begin{center}
+  \rule{0.6\linewidth}{0.4pt}\\
+  \small Last compiled: \today
+\end{center}
+
+\end{document}

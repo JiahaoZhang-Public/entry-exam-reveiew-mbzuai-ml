@@ -1,0 +1,175 @@
+% =====================================================================
+% Linear Algebra — Quick Note Sheet
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+% ---------------------------------------------------------------------
+% Packages
+% ---------------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{microtype}
+\geometry{margin=1in}
+
+\setlist[itemize]{nosep,leftmargin=*}
+\setlist[enumerate]{nosep,leftmargin=*}
+
+% ---------------------------------------------------------------------
+% Document
+% ---------------------------------------------------------------------
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Linear Algebra --- Quick Notes}\\[0.5em]
+  \rule{\linewidth}{0.4pt}
+\end{center}
+
+\section*{1. Basic Objects}
+\begin{itemize}
+  \item \textbf{Scalars} $\in\mathbb{R}$ (or $\mathbb{C}$).
+  \item \textbf{Vectors}: Ordered $n$-tuples in $\mathbb{R}^n$.
+  \item \textbf{Matrices}: Rectangular arrays $A\in\mathbb{R}^{m\times n}$.
+\end{itemize}
+
+\section*{2. Fundamental Operations}
+\begin{itemize}
+  \item Vector addition, scalar multiplication, dot product $\mathbf{u}\cdot\mathbf{v}$.
+  \item Matrix addition and multiplication $(AB)_{ij}=\sum_k A_{ik}B_{kj}$.
+  \item Transpose $A^\top$, conjugate transpose $A^{\!*}$ (Hermitian adjoint).
+\end{itemize}
+
+\section*{3. Systems of Linear Equations}
+\[
+  A\mathbf{x}=\mathbf{b},\qquad
+  \mathbf{x}=A^{-1}\mathbf{b}\;\;(\text{if }A\text{ invertible}).
+\]
+\begin{itemize}
+  \item \textbf{Row-reduction}: Gaussian elimination $\to$ RREF.
+  \item \textbf{Rank} $\operatorname{rank}(A)$: number of pivot columns.
+  \item \textbf{Existence/Uniqueness}:  
+        consistent $\Leftrightarrow \mathbf{b}\in\operatorname{Col}(A)$;  
+        unique solution $\Leftrightarrow \operatorname{rank}(A)=n$.
+\end{itemize}
+
+\section*{4. Determinant}
+\begin{itemize}
+  \item $\det(A)\neq0 \Longleftrightarrow A$ invertible.
+  \item Multiplicative: $\det(AB)=\det(A)\det(B)$.
+  \item Geometric meaning: signed volume scaling.
+\end{itemize}
+
+\section*{5. Vector Spaces and Subspaces}
+\begin{itemize}
+  \item \textbf{Vector Space}: Closed under addition and scalar multiplication.
+  \item \textbf{Subspace}: Non-empty subset that is itself a vector space.
+  \item \textbf{Basis}: Linearly independent set spanning the space.
+  \item \textbf{Dimension}: Number of basis vectors.
+\end{itemize}
+
+\section*{6. Linear Transformations}
+\begin{itemize}
+  \item $T:V\to W$ linear $\Longleftrightarrow T(a\mathbf{u}+b\mathbf{v})=aT(\mathbf{u})+bT(\mathbf{v})$.
+  \item Matrix representation: choose bases, $[T]=A$ where $T(\mathbf{x})=A\mathbf{x}$.
+  \item \textbf{Kernel} $\ker T$, \textbf{Image} $\operatorname{Im}T$.
+  \item Rank–Nullity: $\dim\ker T + \dim\operatorname{Im}T = \dim V$.
+\end{itemize}
+
+\section*{7. Eigenvalues and Eigenvectors}
+\[
+  A\mathbf{v}=\lambda\mathbf{v}, \qquad
+  \det(A-\lambda I)=0 \;(\text{characteristic equation}).
+\]
+\begin{itemize}
+  \item \textbf{Diagonalizable}: $A=PDP^{-1}$ if has $n$ independent eigenvectors.
+  \item \textbf{Spectral Theorem}: Real symmetric (or Hermitian) $A$ is orthogonally diagonalizable.
+\end{itemize}
+
+\section*{8. Orthogonality}
+\begin{itemize}
+  \item $\mathbf{u}\perp\mathbf{v}\;\Leftrightarrow\;\mathbf{u}\cdot\mathbf{v}=0$.
+  \item \textbf{Orthogonal/Orthonormal} sets; Gram–Schmidt process.
+  \item \textbf{Orthogonal Matrix}: $Q^\top Q=I$; preserves lengths.
+  \item \textbf{Projection}: $\displaystyle \operatorname{proj}_{\mathbf{u}}\mathbf{v}=
+        \frac{\mathbf{u}\cdot\mathbf{v}}{\mathbf{u}\cdot\mathbf{u}}\mathbf{u}$.
+\end{itemize}
+
+\section*{9. Singular Value Decomposition (SVD)}
+\[
+  A = U\Sigma V^{\!*},\quad
+  U\in\mathbb{R}^{m\times m},\;
+  V\in\mathbb{R}^{n\times n},\;
+  \Sigma=\operatorname{diag}(\sigma_1,\ldots,\sigma_r).
+\]
+Key tool for rank, pseudoinverse, PCA.
+
+\section*{10. Inner Product Spaces}
+\begin{itemize}
+  \item Inner product $\langle\mathbf{u},\mathbf{v}\rangle$ generalizes dot product.
+  \item Induces norm $\lVert\mathbf{v}\rVert=\sqrt{\langle\mathbf{v},\mathbf{v}\rangle}$.
+  \item Cauchy–Schwarz: $\lvert\langle\mathbf{u},\mathbf{v}\rangle\rvert\le
+        \lVert\mathbf{u}\rVert\,\lVert\mathbf{v}\rVert$.
+\end{itemize}
+
+\section*{11. Key Properties and Procedures}
+
+\subsection*{(a) How to Find \( A^{-1} \) (if \( A \) is Invertible)}
+\begin{itemize}
+  \item For \( 2 \times 2 \) matrix:
+  \[
+    A = \begin{bmatrix} a & b \\ c & d \end{bmatrix},\quad
+    A^{-1} = \frac{1}{ad - bc} \begin{bmatrix} d & -b \\ -c & a \end{bmatrix}
+  \]
+  \item For general \( n \times n \) matrix:
+    Use Gaussian elimination: augment \( A \) with \( I \), row reduce:
+    \[
+      [A \mid I] \xrightarrow{\text{RREF}} [I \mid A^{-1}]
+    \]
+  \item Alternatively: \( A^{-1} = \frac{1}{\det(A)} \cdot \operatorname{adj}(A) \)
+    (theoretical, inefficient)
+\end{itemize}
+
+\subsection*{(b) Dimension of the Image of a Matrix \( A \in \mathbb{R}^{m \times n} \)}
+\begin{itemize}
+  \item The image (column space) of \( A \) is a subspace of \( \mathbb{R}^m \)
+  \item Its dimension is:
+  \[
+    \dim(\operatorname{Im}(A)) = \operatorname{rank}(A)
+  \]
+\end{itemize}
+
+\subsection*{(c) How to Compute Eigenvectors (Given Eigenvalue \( \lambda \))}
+\begin{itemize}
+  \item Solve the equation:
+  \[
+    (A - \lambda I)\mathbf{v} = \mathbf{0}
+  \]
+  \item This is a homogeneous linear system: find the null space of \( A - \lambda I \)
+  \item All nonzero solutions \( \mathbf{v} \) are eigenvectors associated with \( \lambda \)
+\end{itemize}
+
+\subsection*{(d) Rank Properties of a Matrix \( A \)}
+\begin{itemize}
+  \item \( \operatorname{rank}(A) = \dim(\operatorname{Im}(A)) \)
+  \item \( \operatorname{rank}(A) \le \min(m, n) \) for \( A \in \mathbb{R}^{m \times n} \)
+  \item \( \operatorname{rank}(A) = \operatorname{rank}(A^\top A) = \operatorname{rank}(A A^\top) \)
+  \item \( A \) invertible \( \iff \operatorname{rank}(A) = n \) (full column rank)
+  \item \( A\mathbf{x} = \mathbf{b} \) has:
+    \begin{itemize}
+      \item A solution if \( \mathbf{b} \in \operatorname{Im}(A) \)
+      \item A unique solution if \( \operatorname{rank}(A) = n \)
+    \end{itemize}
+\end{itemize}
+
+\vfill
+\begin{center}
+  \rule{0.6\linewidth}{0.4pt}\\
+  \small Last compiled: \today
+\end{center}
+
+
+\end{document}
+

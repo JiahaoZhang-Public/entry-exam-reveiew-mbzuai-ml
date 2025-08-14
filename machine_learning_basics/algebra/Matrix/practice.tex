@@ -1,0 +1,124 @@
+% =====================================================================
+% Linear Algebra: Matrix Module — Exam Practice Worksheet
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{multicol}
+\usepackage{titlesec}
+\geometry{margin=1in}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Linear Algebra — Matrix Module Practice}
+\rhead{Page \thepage}
+
+\titleformat{\section}{\large\bfseries}{Problem \thesection}{1em}{}
+\renewcommand{\baselinestretch}{1.2}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE\textbf{Matrix Module — Practice Exam}}\\[0.5em]
+    \textit{Time recommended: 30 minutes per question} \\[1em]
+    \rule{\linewidth}{0.4pt}
+\end{center}
+
+\vspace{1em}
+
+\section{Using Matrices for Linear Transformations}
+Let matrix
+\[
+A = \begin{bmatrix}
+0 & -1 \\
+1 & 0
+\end{bmatrix}
+\]
+be applied to the vector \( \mathbf{v} = \begin{bmatrix} 2 \\ 3 \end{bmatrix} \).
+
+\begin{enumerate}[label=(\alph*)]
+    \item Compute the transformed vector \( \mathbf{v}' = A\mathbf{v} \)
+    \item What geometric transformation does this matrix represent?
+\end{enumerate}
+
+\vspace{6cm}
+
+\section{Solving Linear Systems Using Inverse Matrices}
+Consider the system of equations:
+\[
+\begin{cases}
+x + 2y = 5 \\
+3x + 4y = 11
+\end{cases}
+\]
+\begin{enumerate}[label=(\alph*)]
+    \item Write the system in matrix form \( A\mathbf{x} = \mathbf{b} \)
+    \item Compute \( A^{-1} \) and use it to solve for \( \mathbf{x} \)
+\end{enumerate}
+
+\vspace{6cm}
+
+\section{Programming Task: Identify Special Matrices}
+You are given a matrix \( M \in \mathbb{R}^{n \times n} \).  
+Write the pseudocode or describe a procedure to identify if \( M \) is:
+\begin{itemize}
+  \item (a) A diagonal matrix
+  \item (b) A symmetric matrix
+  \item (c) An orthogonal matrix
+\end{itemize}
+
+\vspace{4cm}
+
+\newpage
+\begin{center}
+  {\LARGE\bfseries Answer Key}
+\end{center}
+
+\section*{1. Linear Transformation}
+\begin{itemize}
+  \item[(a)] Compute:
+  \[
+  A\mathbf{v} = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}
+  \begin{bmatrix} 2 \\ 3 \end{bmatrix}
+  = \begin{bmatrix} -3 \\ 2 \end{bmatrix}
+  \]
+  \item[(b)] This matrix represents a \textbf{90-degree counter-clockwise rotation}.
+\end{itemize}
+
+\section*{2. Inverse Matrix and Solving}
+\begin{itemize}
+  \item[(a)] Matrix form:
+  \[
+  A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}, \quad \mathbf{b} = \begin{bmatrix} 5 \\ 11 \end{bmatrix}
+  \]
+  \item[(b)] Inverse:
+  \[
+  A^{-1} = \frac{1}{(1)(4)-(2)(3)} \begin{bmatrix} 4 & -2 \\ -3 & 1 \end{bmatrix}
+  = \begin{bmatrix} -2 & 1 \\ 1.5 & -0.5 \end{bmatrix}
+  \]
+  Solve:
+  \[
+  \mathbf{x} = A^{-1} \mathbf{b} = \begin{bmatrix} -2 & 1 \\ 1.5 & -0.5 \end{bmatrix}
+  \begin{bmatrix} 5 \\ 11 \end{bmatrix}
+  = \begin{bmatrix} -10 + 11 \\ 7.5 - 5.5 \end{bmatrix}
+  = \begin{bmatrix} 1 \\ 2 \end{bmatrix}
+  \]
+\end{itemize}
+
+\section*{3. Identifying Special Matrices}
+\begin{itemize}
+  \item[(a)] \textbf{Diagonal Matrix}: All off-diagonal elements are 0. Check:  
+  \texttt{if all M[i][j] == 0 for i ≠ j}
+  \item[(b)] \textbf{Symmetric Matrix}: \( M^\top = M \). Check:  
+  \texttt{if M.T == M}
+  \item[(c)] \textbf{Orthogonal Matrix}: \( M^\top M = I \). Check:  
+  \texttt{if M.T @ M == identity}
+\end{itemize}
+
+\end{document}
